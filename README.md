@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sakshi Kumari · portfolio
 
-## Getting Started
+Next.js 16 (App Router, TypeScript) and Tailwind CSS 4. Every page is prerendered as static HTML.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build; also type-checks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The page is the picture in `src/assets/observatory.png` with one thread per project hanging from its tree.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | What's in it |
+|---|---|
+| `src/data/projects.ts` | Your projects; each tag shows the name and first three stack items, and links to the app or code |
+| `src/app/page.tsx` | `ties`: where each thread is tied to a branch, and how long it is, for wide and tall screens |
 
-## Learn More
+A new project needs an entry in both: the project in `projects.ts`, and its tie point in `ties`.
 
-To learn more about Next.js, take a look at the following resources:
+## Host an app and list it
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Deploy the app (see below).
+2. In `src/data/projects.ts`, set its `app`:
+   ```ts
+   app: { status: "live", url: "https://knightmare.yourdomain.com", host: "Render" }
+   ```
+3. Push. Vercel redeploys the portfolio.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where each kind of app goes
 
-## Deploy on Vercel
+No Docker needed for any of these; each host builds from your GitHub repo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| App | Host | Notes |
+|---|---|---|
+| This portfolio, React or Next.js front ends | **Vercel** | Import the repo at vercel.com/new. Every push to `main` deploys. |
+| Java (Spring Boot), Node.js or Python APIs | **Render** or **Railway** | Detects `pom.xml`, `build.gradle`, `package.json` or `requirements.txt`. Free tiers sleep when idle, so the first request is slow. |
+| ML demos (Gradio or Streamlit) | **Hugging Face Spaces** or **Streamlit Cloud** | Free CPU. Good fit for SpamGPT and a future VERA demo. |
+| MongoDB | **MongoDB Atlas** | The free cluster is enough for KnightMare's player data. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+KnightMare, for example: the React front end on Vercel, the Node.js API on Render, the database on Atlas. Stockfish.js runs in the browser, so it costs nothing to host.
+
+## One domain for everything
+
+1. Buy a domain from any registrar, such as Cloudflare or Namecheap.
+2. Add it to the portfolio's project in Vercel → Settings → Domains; Vercel shows the DNS records to set.
+3. For each app, add its subdomain (for example `knightmare.yourdomain.com`) in that host's custom-domain settings, then create the CNAME record it gives you at your registrar.

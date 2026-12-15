@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #9dbfae;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* The picture covers the screen. Everything inside .scene is placed in the picture's own
+   percentages, so a thread tied to a branch stays on that branch at any screen size.
+   --fx is the point of the picture kept in the middle of a narrow screen. */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene {
+  --fx: 0.6;
+  --W: max(100vw, calc(100dvh * 1672 / 941));
+  position: absolute;
+  top: 0;
+  width: var(--W);
+  height: calc(var(--W) * 941 / 1672);
+  left: clamp(calc(100vw - var(--W)), calc(50vw - var(--fx) * var(--W)), 0px);
+}
+
+/* A thread: an upper length swaying from the branch, a lower length swaying on its own
+   rhythm, and the tag fluttering at the end. Together they read as a thread in the wind. */
+.thread {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  height: calc(var(--len) * 1%);
+  width: 0;
+  transform-origin: 50% 0;
+  animation: sway var(--t1) ease-in-out var(--d1) infinite alternate;
+}
+
+.thread::before,
+.lower::before {
+  content: "";
+  position: absolute;
+  left: -0.75px;
+  top: 0;
+  width: 1.5px;
+  background: linear-gradient(#f6e7bd, #fff6dc);
+  box-shadow: 0 0 2px rgb(40 60 50 / 0.35);
+}
+
+.thread::before {
+  height: 56%;
+}
+
+.lower {
+  position: absolute;
+  top: 56%;
+  left: 0;
+  width: 0;
+  height: 44%;
+  transform-origin: 50% 0;
+  animation: wave var(--t2) ease-in-out var(--d2) infinite alternate;
+}
+
+.lower::before {
+  height: 100%;
+}
+
+.tag {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  animation: flutter var(--t3) ease-in-out var(--d2) infinite alternate;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: max-content;
+  margin-top: -2px;
+  padding: 18px clamp(12px, 1.2vw, 20px) 12px;
+  border-radius: 8px;
+  background: #fbf5e6;
+  border: 1px solid rgb(120 100 60 / 0.22);
+  box-shadow: 0 10px 22px rgb(25 50 40 / 0.28);
+  color: #2a2a22;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* The eyelet the thread is tied through. */
+.tag::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #9dbfae;
+  box-shadow: inset 0 0 0 1.5px #c9b98f;
+}
+
+.tag b {
+  font-family: var(--font-caslon), Georgia, serif;
+  font-size: clamp(16px, 1.6vw, 26px);
+  line-height: 1.1;
+}
+
+.tag span {
+  font-size: 13px;
+  color: #6a6450;
+}
+
+a.tag:hover {
+  background: #fffaf0;
+}
+
+a.tag:focus-visible {
+  outline: 3px solid #fff6dc;
+  outline-offset: 3px;
+}
+
+.thread:hover,
+.thread:hover *,
+.thread:focus-within,
+.thread:focus-within * {
+  animation-play-state: paused;
+}
+
+@keyframes sway {
+  from { rotate: -2.4deg; }
+  to { rotate: 2.4deg; }
+}
+
+@keyframes wave {
+  from { rotate: 5deg; }
+  to { rotate: -5deg; }
+}
+
+@keyframes flutter {
+  from { rotate: -6deg; }
+  to { rotate: 6deg; }
+}
+
+/* Phones and other tall screens: keep the tree in view and tie the threads to the
+   branches that fit across it. */
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    --fx: 0.737;
+  }
+  .thread {
+    left: calc(var(--px) * 1%);
+    top: calc(var(--py) * 1%);
+    height: calc(var(--plen) * 1%);
+  }
+}
+
+@media (max-width: 600px) {
+  .tag {
+    padding: 16px 10px 10px;
+  }
+  .tag span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread,
+  .lower,
+  .tag {
+    animation: none;
+  }
 }
