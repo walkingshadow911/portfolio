@@ -10,6 +10,15 @@ body {
 
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The picture is scenery: it can't be dragged out or selected. */
+.scene img {
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 /* The picture covers the screen. Everything inside .scene is placed in the picture's own
@@ -56,6 +65,7 @@ body {
 
 /* ---------- Threads ---------- */
 
+/* One long, taut thread per project; the card hangs from a bead at its end. */
 .thread {
   --L: var(--len);
   position: absolute;
@@ -66,7 +76,7 @@ body {
   width: 0;
   transform-origin: 50% 0;
   /* Lowered from the branch on load, one after another. */
-  animation: lower 1.5s cubic-bezier(0.22, 1.2, 0.36, 1) calc(var(--i) * 0.2s + 0.35s) both;
+  animation: lower 1.8s cubic-bezier(0.22, 1.15, 0.36, 1) calc(var(--i) * 0.18s + 0.3s) both;
 }
 
 @keyframes lower {
@@ -75,32 +85,15 @@ body {
   }
 }
 
-.thread::before,
-.lower::before {
+.thread::before {
   content: "";
   position: absolute;
-  left: -0.75px;
+  left: -0.5px;
   top: 0;
-  width: 1.5px;
-  background: linear-gradient(#f3e2b0, #fff6dc);
-  box-shadow: 0 0 2px rgb(40 60 50 / 0.35);
-}
-
-.thread::before {
-  height: 56%;
-}
-
-.lower {
-  position: absolute;
-  top: 56%;
-  left: 0;
-  width: 0;
-  height: 44%;
-  transform-origin: 50% 0;
-}
-
-.lower::before {
+  width: 1px;
   height: 100%;
+  background: linear-gradient(rgb(255 247 225 / 0.45), rgb(255 250 236 / 0.95));
+  box-shadow: 0 0 1.5px rgb(30 50 40 / 0.35);
 }
 
 .tag {
@@ -110,9 +103,18 @@ body {
   translate: -50% 0;
   transform-origin: 50% 0;
   display: block;
-  color: #2a2a22;
+  width: max-content;
+  padding-top: 5px;
+  color: #1f2a24;
   text-decoration: none;
-  animation: appear 0.7s ease calc(var(--i) * 0.2s + 0.35s) both;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+  animation: appear 0.8s ease calc(var(--i) * 0.18s + 0.5s) both;
+}
+
+.tag.dragging {
+  cursor: grabbing;
 }
 
 @keyframes appear {
@@ -121,77 +123,177 @@ body {
   }
 }
 
+/* The bead where the thread is tied. */
+.tag::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffaf0, #e8d6a4);
+  box-shadow: 0 1px 2px rgb(20 40 30 / 0.35);
+}
+
 .card {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 3px;
-  width: max-content;
-  padding: 21px clamp(14px, 1.3vw, 22px) 13px;
-  border-radius: 9px;
-  background: linear-gradient(170deg, #fffdf6 0%, #f6eed8 100%);
-  border: 1px solid rgb(150 125 70 / 0.28);
+  overflow: hidden;
+  padding: 11px 20px 12px;
+  border-radius: 14px;
+  background: rgb(252 250 243 / 0.92);
+  border: 1px solid rgb(255 255 255 / 0.75);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 14px 28px -8px rgb(20 45 35 / 0.38),
-    0 2px 5px rgb(20 45 35 / 0.18);
-  text-align: center;
+    0 18px 36px -18px rgb(14 38 28 / 0.6),
+    0 2px 6px rgb(14 38 28 / 0.12);
+  transform: perspective(700px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
   transition:
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1),
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1),
     box-shadow 0.3s;
 }
 
-/* The thread runs on to a brass eyelet. */
+/* A soft glare that follows the cursor across the card. */
 .card::after {
   content: "";
   position: absolute;
-  top: -1px;
-  left: 50%;
-  width: 1.5px;
-  height: 9px;
-  margin-left: -0.75px;
-  background: #f3e2b0;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #6f8f80 0 2px, #e2c178 2.5px 3.5px, #9a7a3a 4px 5px);
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.75), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 
 .card b {
   font-family: var(--font-caslon), Georgia, serif;
-  font-size: clamp(16px, 1.6vw, 26px);
+  font-weight: 400;
+  font-size: clamp(17px, 1.5vw, 24px);
   line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
-.card > span {
+/* Stack and an arrow, revealed on hover. */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 0;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.3, 1),
+    max-width 0.4s cubic-bezier(0.2, 0.8, 0.3, 1),
+    opacity 0.3s,
+    margin-top 0.4s;
+}
+
+.more > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+  white-space: nowrap;
   font-size: 13px;
-  color: #6f674f;
+  color: #67705e;
 }
 
-a.tag:hover .card,
-a.tag:focus-visible .card {
-  transform: translateY(-3px) scale(1.045);
+.more i {
+  font-style: normal;
+  color: #1f2a24;
+}
+
+.tag:hover .more,
+.tag:focus-visible .more,
+.tag.dragging .more {
+  grid-template-rows: 1fr;
+  max-width: 22em;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+.tag:hover .card,
+.tag.dragging .card {
+  transform: perspective(700px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) translateY(-2px) scale(1.04);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 22px 36px -10px rgb(20 45 35 / 0.45),
-    0 3px 8px rgb(20 45 35 / 0.2);
+    0 26px 44px -18px rgb(14 38 28 / 0.65),
+    0 3px 8px rgb(14 38 28 / 0.14);
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.3s;
 }
 
-a.tag:focus-visible {
+.tag:hover .card::after,
+.tag.dragging .card::after {
+  opacity: 0.6;
+}
+
+.tag:focus-visible {
   outline: none;
 }
 
-a.tag:focus-visible .card {
-  outline: 3px solid #fff6dc;
+.tag:focus-visible .card {
+  outline: 2px solid #fff6dc;
   outline-offset: 3px;
+}
+
+/* ---------- Pointer effects ---------- */
+
+.glow {
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 244 210 / 0.26), rgb(255 236 190 / 0.08) 38%, transparent 66%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.ripple,
+.spark {
+  position: fixed;
+  z-index: 4;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ripple {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1.5px solid rgb(255 248 225 / 0.9);
+  animation: ripple 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes ripple {
+  to {
+    scale: 9;
+    opacity: 0;
+  }
+}
+
+.spark {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: radial-gradient(circle, #fffbe8 0 35%, rgb(255 225 150 / 0.6) 60%, transparent 72%);
+  animation: spark 0.9s ease-out forwards;
+}
+
+@keyframes spark {
+  to {
+    translate: var(--sx) var(--sy);
+    scale: 0.4;
+    opacity: 0;
+  }
 }
 
 /* ---------- Ambience ---------- */
@@ -408,10 +510,10 @@ a.tag:focus-visible .card {
 
 @media (max-width: 600px) {
   .card {
-    padding: 19px 10px 10px;
+    padding: 9px 14px 10px;
   }
-  .card > span {
-    display: none;
+  .card b {
+    font-size: 16px;
   }
   .rays {
     display: none;
@@ -422,6 +524,8 @@ a.tag:focus-visible .card {
   .scene,
   .thread,
   .tag,
+  .ripple,
+  .spark,
   .sun,
   .rays,
   .mist,
@@ -437,7 +541,11 @@ a.tag:focus-visible .card {
   .mote {
     display: none;
   }
-  .card {
+  .card,
+  .more {
     transition: none;
+  }
+  .tag {
+    cursor: pointer;
   }
 }

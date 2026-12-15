@@ -82,6 +82,21 @@ export const projects: Project[] = [
     repo: "https://github.com/sakshi-911/KnightMare",
   },
   {
+    slug: "ideaboard",
+    name: "Idea Board",
+    tagline: "An Android home screen made of the ideas you want to work on next",
+    kind: "Android app",
+    stack: ["Kotlin", "Jetpack Compose", "DataStore"],
+    figure: { value: "30 s", label: "hold before any app other than Phone, Gmail and WhatsApp opens" },
+    points: [
+      "A launcher that replaces the Android home screen with a list of ideas; every gesture (swipe in, tap, hold, double-tap) runs the board.",
+      "Phone, Gmail and WhatsApp open straight away; every other app waits behind a 30-second hold, so the board stays the first thing you see.",
+      "Five space themes, ideas saved on the phone with DataStore, and no internet permission.",
+    ],
+    // The install page and APK live in public/ideaboard on this site.
+    app: { status: "live", url: "/ideaboard/index.html", host: "this site" },
+  },
+  {
     slug: "vera",
     name: "VERA",
     tagline: "Verified Evidence-Restricted Answering: RAG that won’t state what its sources don’t say",

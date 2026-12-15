@@ -23,6 +23,7 @@ export default function Home() {
             alt=""
             fill
             preload
+            draggable={false}
             quality={92}
             placeholder="blur"
             sizes="(max-aspect-ratio: 1672/941) 178vh, 100vw"

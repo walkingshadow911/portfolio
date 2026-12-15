@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board</title>
+<meta name="claude:search" content="A one-page website for Idea Board, an Android home screen app that shows a list of ideas to work on next. Visitors restyle a phone mock-up with five space backgrounds, read the gestures that run the app, and follow steps to download and install the APK. Night-sky look with a lavender planet, set in Inter and EB Garamond. A landing page or app download page.">
+<meta name="description" content="An Android home screen made of the ideas you want to work on next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0a18;--bg2:#161126;--ink:#ece8f4;--mute:#b8b0cc;--lav:#8e84aa;--plum:#221c36;--acc:#c7b1e2;--serif:"EB Garamond",Garamond,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,76px)}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:28px}
+h3{font-size:23px;margin-bottom:6px}
+p{margin:0}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:18px max(5vw,16px);max-width:1340px;margin-inline:auto}
+nav .mark{font-family:var(--serif);font-size:24px;text-decoration:none;margin-right:auto}
+nav a:not(.mark):not(.btn){text-decoration:none;color:var(--mute);padding:10px 0}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:#170f28;font-weight:500;text-decoration:none;border:0}
+.btn:hover{background:#d8c8ee}
+.btn.small{min-height:44px;padding:0 18px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #4a4266}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;max-width:1240px;margin-inline:auto;padding:clamp(16px,4vw,48px) max(5vw,16px) clamp(48px,7vw,96px)}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--mute);max-width:32ch;margin:22px 0 32px}
+.lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{margin-top:16px;color:var(--mute);font-size:14px}
+.stage{position:relative;display:grid;justify-items:center;padding-block:20px}
+.planet{position:absolute;width:min(520px,112%);aspect-ratio:1;border-radius:50%;background:var(--lav);top:46%;left:50%;translate:-50% -50%;box-shadow:inset 16px 12px 0 #a69cc4,inset -90px -70px 0 #6b6189}
+.ring{position:absolute;width:min(680px,150%);aspect-ratio:3/1;border-radius:50%;top:46%;left:50%;translate:-50% -50%;rotate:-14deg;box-shadow:0 0 0 1.5px #c7b1e266}
+.phone{position:relative;width:clamp(260px,25vw,300px);aspect-ratio:9/19.4;border-radius:44px;padding:9px;background:#0a0910;box-shadow:0 0 0 1.5px #3b3552,0 40px 70px -24px #000}
+.screen{position:relative;height:100%;border-radius:35px;overflow:hidden;background:#8e84aa center/cover;color:var(--pi);transition:background-image .3s}
+.top{display:flex;align-items:center;gap:20px;padding:18px 18px 0 22px;font-size:13px;letter-spacing:.04em}
+.top span{opacity:.72}
+.pgw{margin-left:auto;font-family:var(--serif);font-size:16px;word-spacing:9px;opacity:.85}
+.ideas{position:absolute;top:27%;left:14.6%;right:8%;list-style:none;margin:0;padding:0}
+.ideas button{all:unset;cursor:pointer;display:block;font-size:13.5px;line-height:1.4;padding:6px 0;color:var(--pi);transition:color .25s}
+.ideas button.hi{color:var(--pa)}
+.ideas button:focus-visible{outline:1.5px solid var(--pa);outline-offset:2px}
+.picker{position:relative;margin-top:26px;display:grid;justify-items:center;gap:10px}
+.sw{display:flex;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;background:center/cover;box-shadow:0 0 0 1.5px #ffffff30}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--acc)}
+.picker p{font-size:14px;color:var(--mute);text-align:center}
+#how{background:var(--lav);color:var(--plum)}
+#how .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 40px}
+#how p{font-size:16px}
+#how .g{border-top:1.5px solid #221c3640;padding-top:16px}
+#install .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
+.step .n{font-family:var(--serif);font-size:54px;line-height:1;color:var(--acc);display:block;margin-bottom:10px}
+.step p,#notes p{color:var(--mute)}
+.step p b{color:var(--ink);font-weight:500}
+#install .cta{margin-top:40px}
+#notes{background:var(--bg2)}
+#notes .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 40px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 28px;max-width:1340px;margin-inline:auto}
+footer span:first-child{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.off{display:none}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.lead{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="mark" href="#top">Idea Board</a>
+  <a href="#how">How it works</a>
+  <a href="#install">Install</a>
+  <a class="btn small dl" href="idea-board.apk" download="idea-board.apk">Download</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1>Idea Board</h1>
+    <p class="lead">An Android home screen made of <b>the ideas you want to work on next</b>. Phone, Gmail and WhatsApp sit in the corner. Every other app waits behind a 30-second hold.</p>
+    <div class="cta">
+      <a class="btn dl" id="dl" href="idea-board.apk" download="idea-board.apk">Download for Android</a>
+      <a class="btn ghost" href="#install">How to install</a>
+    </div>
+    <p class="meta" id="meta">Free · version 0.1 · Android 8.0 or later<span id="size"></span></p>
+  </div>
+
+  <div class="stage">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="planet" aria-hidden="true"></div>
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="top"><span id="clock">9:41</span><span>82%</span><span class="pgw">P G W</span></div>
+        <ul class="ideas" id="ideas">
+          <li><button>Sketch the onboarding flow</button></li>
+          <li><button class="hi">Plant basil on the balcony</button></li>
+          <li><button>Learn three chords on the ukulele</button></li>
+          <li><button>Write the first blog post</button></li>
+          <li><button class="hi">Fix the back brake on the bike</button></li>
+          <li><button>Call the bank about the card</button></li>
+          <li><button>Read The Design of Everyday Things</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="picker">
+      <div class="sw" id="sw" role="group" aria-label="Background"></div>
+      <p><span id="tname">Muted lavender</span> · sample ideas, tap one to highlight it</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Everything works by gesture</h2>
+    <div class="grid">
+      <div class="g"><h3>Pull in from either side</h3><p>Swipe in from the left or right edge and type. Tap anywhere to save it. Leave it empty to cancel.</p></div>
+      <div class="g"><h3>Tap an idea</h3><p>It turns the theme’s accent colour, so the ones that matter now stand out. Tap again to clear it.</p></div>
+      <div class="g"><h3>Hold an idea</h3><p>Asks whether to keep it or remove it.</p></div>
+      <div class="g"><h3>Double-tap empty space</h3><p>Opens the themes: five space backgrounds, plus the home app setting.</p></div>
+      <div class="g"><h3>Hold empty space for 30 seconds</h3><p>Opens the list of all your apps. A countdown appears after the first second. Pull down to close the list.</p></div>
+      <div class="g"><h3>P, G, W</h3><p>Open Phone, Gmail and WhatsApp straight away.</p></div>
+      <div class="g"><h3>Press home</h3><p>Closes whatever is open and scrolls back to the top of your board.</p></div>
+      <div class="g"><h3>Swipe down from the top</h3><p>The status bar stays hidden and the board shows the time and battery itself. Swipe down to reach notifications.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install it in two minutes</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Download</h3><p>Open this page on your Android phone and tap Download. You get one file, <b>idea-board.apk</b>.</p></div>
+      <div class="step"><span class="n">2</span><h3>Allow the install</h3><p>Open the file. If Android asks, let your browser install unknown apps, then tap Install. Play Protect may say it doesn’t recognise the app, because it isn’t from the Play Store. Choose <b>More details</b>, then <b>Install anyway</b>.</p></div>
+      <div class="step"><span class="n">3</span><h3>Make it your home screen</h3><p>Open Idea Board, double-tap empty space and choose <b>home app setting</b>, then pick Idea Board. You can also search Settings for “Home app”.</p></div>
+      <div class="step"><span class="n">4</span><h3>Go back any time</h3><p>Pick your old home app in the same setting. Your ideas stay in Idea Board until you uninstall it.</p></div>
+    </div>
+    <div class="cta"><a class="btn dl" href="idea-board.apk" download="idea-board.apk">Download for Android</a></div>
+    <p class="meta off" id="nofile">The app file isn’t on this copy of the page yet. Upload idea-board.apk next to index.html and the buttons will work.</p>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="grid">
+      <div><h3>Your ideas stay on the phone</h3><p>Idea Board asks for no internet permission. Ideas are saved on the phone only, so they don’t sync between devices.</p></div>
+      <div><h3>Android only</h3><p>iPhones don’t let an app replace the home screen, and no phone lets an app replace the lock screen.</p></div>
+      <div><h3>Other apps are slow on purpose</h3><p>The 30-second hold keeps the board the first thing you see. Phone, Gmail and WhatsApp stay one tap away.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Idea Board</span>
+  <span>Version 0.1 for Android</span>
+  <span>Set in Inter and EB Garamond, under the SIL Open Font License</span>
+</footer>
+
+<script>
+{
+  const themes = [
+    {n: 'Muted lavender', bg: 'img/bg_muted_lavender.webp', ink: '#221C36', acc: '#FBF8FF'},
+    {n: 'Deep space', bg: 'img/bg_deep_space.webp', ink: '#E4E4E7', acc: '#C7B1E2'},
+    {n: 'Nebula', bg: 'img/bg_nebula.webp', ink: '#EAE4EE', acc: '#E2A8E8'},
+    {n: 'Rocket', bg: 'img/bg_rocket.webp', ink: '#EDE7EB', acc: '#E3AACB'},
+    {n: 'Pale lavender', bg: 'img/bg_lavender.webp', ink: '#2B2540', acc: '#6A44A8'}
+  ];
+  const screen = document.getElementById('screen');
+  const sw = document.getElementById('sw');
+  const tname = document.getElementById('tname');
+
+  sw.innerHTML = themes.map((t, i) =>
+    `<button id="theme-${i}" aria-label="${t.n}" aria-pressed="false" style="background-image:url('${t.bg}')"></button>`).join('');
+
+  const pick = i => {
+    const t = themes[i];
+    screen.style.backgroundImage = `url('${t.bg}')`;
+    screen.style.setProperty('--pi', t.ink);
+    screen.style.setProperty('--pa', t.acc);
+    tname.textContent = t.n;
+    sw.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  };
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) pick([...sw.children].indexOf(b));
+  });
+  pick(0);
+
+  document.getElementById('ideas').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) b.classList.toggle('hi');
+  });
+
+  const d = new Date();
+  document.getElementById('clock').textContent = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0');
+
+  const noFile = () => {
+    document.querySelectorAll('.dl').forEach(a => a.classList.add('off'));
+    document.getElementById('nofile').classList.remove('off');
+    document.getElementById('meta').insertAdjacentHTML('beforeend', '<br>The download button appears once idea-board.apk is uploaded next to this page.');
+  };
+  fetch('idea-board.apk', {method: 'HEAD'}).then(r => {
+    const type = r.headers.get('content-type') || '';
+    if (!r.ok || type.includes('html')) return noFile();
+    const n = Number(r.headers.get('content-length'));
+    if (n) document.getElementById('size').textContent = ' · ' + Math.round(n / 1048576) + ' MB';
+  }).catch(noFile);
+}
+</script>
+</body>
+</html>
