@@ -17,7 +17,8 @@ The page is the picture in `src/assets/observatory.png` with one thread per proj
 | File | What's in it |
 |---|---|
 | `src/data/projects.ts` | Your projects; each tag shows the name and first three stack items, and links to the app or code |
-| `src/app/page.tsx` | `ties`: where each thread is tied to a branch, and how long it is, for wide and tall screens |
+| `src/components/Threads.tsx` | `ties`: where each thread is tied to a branch, and how long it is, for wide and tall screens; also the wind and swing physics |
+| `src/components/Ambience.tsx` | Stars, shooting star, sunrise glow, mist, falling leaves and motes of light |
 
 A new project needs an entry in both: the project in `projects.ts`, and its tie point in `ties`.
 
